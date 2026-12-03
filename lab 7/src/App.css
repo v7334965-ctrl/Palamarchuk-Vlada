@@ -1,0 +1,95 @@
+main {
+    max-width: 700px;
+    margin: 50px auto;
+    padding: 0 25px;
+}
+
+h1 {
+    font-size: 27px;
+    font-weight: normal;
+    border-bottom: 2px solid #607d99;
+    padding-bottom: 15px;
+}
+
+h2 {
+    font-size: 17px;
+    font-weight: normal;
+    margin-top: 30px;
+}
+
+form {
+    margin: 25px 0;
+}
+
+form label {
+    display: block;
+    margin-bottom: 10px;
+    font-size: 14px;
+}
+
+input[type="text"] {
+    padding: 10px;
+    width: 250px;
+    max-width: 90%;
+    border: 1px solid #bbb;
+    border-radius: 4px;
+    background-color: white;
+}
+
+button {
+    padding: 9px 14px;
+    margin: 4px;
+    background-color: #e4e8ec;
+    color: #394b5c;
+    border: 1px solid #c5cdd5;
+    border-radius: 4px;
+    cursor: pointer;
+}
+
+button:hover {
+    background-color: #d3dce4;
+}
+
+button[type="submit"] {
+    background-color: #607d99;
+    color: white;
+    border-color: #607d99;
+}
+
+button[type="submit"]:hover {
+    background-color: #4d6882;
+}
+
+ul {
+    list-style: none;
+    padding: 0;
+}
+
+li {
+    padding: 15px 0;
+    border-bottom: 1px solid #ccc;
+    font-size: 14px;
+}
+
+li label {
+    margin: 0 10px;
+}
+
+input[type="checkbox"] {
+    accent-color: #607d99;
+    cursor: pointer;
+}
+
+input[type="checkbox"]:checked + label {
+    text-decoration: line-through;
+    color: #888;
+}
+button[aria-pressed="true"] {
+    background-color: #607d99;
+    color: white;
+    border-color: #607d99;
+}button:focus-visible,
+input:focus-visible {
+    outline: 2px solid #607d99;
+    outline-offset: 3px;
+}
