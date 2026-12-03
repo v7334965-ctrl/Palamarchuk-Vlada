@@ -1,0 +1,66 @@
+
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Лабораторная работа 5</title>
+    <link rel="stylesheet" href="normalize.css">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <header>
+        <h1>Лабораторная работа 5</h1>
+        <p>Вариант 1</p>
+    </header>
+
+    <main>
+        <section>
+            <h2>Задание 1. Простое число</h2>
+            <p>Определить, является ли введённое число простым.</p>
+
+            <label for="number">Введите целое число</label>
+            <input type="number" id="number" placeholder="Например, 17">
+            <button id="checkNumber">Проверить</button>
+
+            <p class="result" id="result1"></p>
+        </section>
+
+        <section>
+            <h2>Задание 2. Часть А</h2>
+            <p>Найти сумму элементов массива от начала до первого элемента с положительным синусом. Не использовать методы объекта Array.</p>
+
+            <label for="arrayA">Введите числа через пробел</label>
+            <input type="text" id="arrayA" placeholder="-1 -2 1 4 5">
+            <button id="calculateSum">Вычислить</button>
+
+            <p class="result" id="resultA"></p>
+        </section>
+
+        <section>
+            <h2>Задание 2. Часть Б</h2>
+            <p>Удалить элементы массива, у которых все цифры модуля целой части чётные. Использовать методы объекта Array.</p>
+
+            <label for="arrayB">Введите числа через пробел</label>
+            <input type="text" id="arrayB" placeholder="24 -68.5 13 42 17">
+            <button id="filterArray">Обработать</button>
+
+            <p class="result" id="resultB"></p>
+        </section>
+
+        <section>
+            <h2>Задание 4. Количество слогов</h2>
+            <p>Подсчитать количество слогов в слове.</p>
+
+            <label for="word">Введите слово</label>
+            <input type="text" id="word" placeholder="Например, молоко">
+            <button id="countSyllables">Подсчитать</button>
+
+            <p class="result" id="result4"></p>
+        </section>
+    </main>
+
+    <script src="script.js"></script>
+</body>
+</html>
