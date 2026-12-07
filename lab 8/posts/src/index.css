@@ -1,0 +1,29 @@
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    background: #f7f5ef;
+    color: #383d35;
+    font-family: "Segoe UI", Arial, sans-serif;
+    font-size: 15px;
+    line-height: 1.6;
+}
+
+button, input, textarea {
+    font: inherit;
+}
+
+a {
+    color: #52694a;
+    text-decoration: none;
+}
+
+button, a {
+    cursor: pointer;
+}
+
+::selection {
+    background: #dce5d2;
+}
