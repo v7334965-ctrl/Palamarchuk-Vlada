@@ -3,6 +3,7 @@ import { Link, useLocation, useNavigate, useParams } from 'react-router-dom';
 import { Search, Heart, Clock3, UsersRound, Plus, X, ArrowUpRight, ArrowLeft,
     ShoppingBasket, Snowflake, Utensils, ChevronLeft, ChevronRight, Check, ChevronDown, Minus, ChefHat, ArrowDownWideNarrow } from 'lucide-react';
 import { categories, matchRecipes, normalize } from './model';
+import Reviews from './Reviews';
 
 function Ingredients({ recipes, selected, setSelected, winter }) {
     const [query, setQuery] = useState('');
@@ -170,7 +171,7 @@ export function Favorites({ recipes, user, favorite }) {
     </section>;
 }
 
-export function Recipe({ recipes, selected, user, favorite, saveShopping }) {
+export function Recipe({ recipes, selected, user, favorite, saveShopping, reviews, users, saveReview }) {
     const navigate = useNavigate();
     const { id } = useParams();
     const { state } = useLocation();
@@ -222,5 +223,7 @@ export function Recipe({ recipes, selected, user, favorite, saveShopping }) {
         <div className="steps"><h2>Приготовление</h2>
             {recipe.steps.map((text, i) => <p key={i}><b>{i + 1}</b>{text}</p>)}
         </div>
+        <Reviews key={user?.id || 'guest'} recipeId={id}
+            reviews={reviews.filter(review => review.recipeId === id)} {...{ user, users, saveReview }} />
     </section>;
 }

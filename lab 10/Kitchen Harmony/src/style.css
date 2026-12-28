@@ -259,6 +259,19 @@ body {overflow-x:clip}
     .compact span {max-width:85px}
 }
 
+.reviews {max-width:800px;margin:48px auto 0;border-top:1px solid var(--line);padding-top:28px}
+.reviews-heading {display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.reviews-score,.review-stars {color:var(--red)}
+.review {padding:16px 0;border-bottom:1px solid var(--line);overflow-wrap:anywhere}
+.review p {margin-top:7px;white-space:pre-wrap}
+.review-form {margin-top:22px}
+.review-form fieldset {border:0;margin:0 0 15px;padding:0}
+.review-form legend {font-weight:600}
+.review-rating {display:flex;gap:4px}
+.review-rating label {position:relative;display:grid;place-items:center;margin:0;width:40px;height:40px;color:var(--red);font-size:26px;cursor:pointer}
+.review-rating input {position:absolute;width:1px;height:1px;opacity:0}
+.review-rating label:has(input:focus-visible) {outline:3px solid #d19b54;outline-offset:2px;border-radius:4px}
+
 .festive {background:#0b3526}
 .festive .hero-bg img {object-position:center 55%}
 @media(min-width:666px){

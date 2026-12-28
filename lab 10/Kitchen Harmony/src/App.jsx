@@ -12,6 +12,7 @@ export default function App() {
     const [users, setUsers] = useState(() => read('users', [demo]));
     const [activeId, setActiveId] = useState(() => sessionStorage.getItem('pinch.session'));
     const [custom, setCustom] = useState(() => read('custom', []));
+    const [reviews, setReviews] = useState(() => read('reviews', []));
     const [selected, setSelected] = useState([]);
     const [holiday, setHoliday] = useState([]);
     const [menu, setMenu] = useState(false);
@@ -54,6 +55,17 @@ export default function App() {
         return false;
     }
 
+    function saveReview(recipeId, rating, comment) {
+        if (!user || !Number.isInteger(rating) || rating < 1 || rating > 5 || !comment || comment.length > 500) {
+            return false;
+        }
+        const remaining = reviews.filter(review => review.recipeId !== recipeId || review.userId !== user.id);
+        const next = [{ recipeId, userId: user.id, rating, comment }, ...remaining];
+        if (!save('reviews', next)) return false;
+        setReviews(next);
+        return true;
+    }
+
     const productList = recipes.find(r => pathname === '/recipe/' + r.id)?.winter ? holiday : selected;
     const library = { recipes, user, favorite };
     const people = { users, user, updateUsers, login };
@@ -79,7 +91,8 @@ export default function App() {
                 <Routes>
                     <Route path="/" element={<Catalog key="home" {...library} selected={selected} setSelected={setSelected} />} />
                     <Route path="/winter" element={<Catalog key="winter" {...library} winter selected={holiday} setSelected={setHoliday} />} />
-                    <Route path="/recipe/:id" element={<Recipe key={pathname} {...library} selected={productList} saveShopping={saveShopping} />} />
+                    <Route path="/recipe/:id" element={<Recipe key={pathname} {...library} selected={productList}
+                        saveShopping={saveShopping} {...{ reviews, users, saveReview }} />} />
                     <Route path="/favorites" element={<Favorites {...library} />} />
                     <Route path="/shopping" element={<Shopping {...{user, saveShopping}} />} />
                     <Route path="/login" element={<Auth {...people} />} />
@@ -91,7 +104,12 @@ export default function App() {
                     <Route path="*" element={<Navigate to="/" replace />} />
                 </Routes>
             </main>
-            <footer className="wrap"><span>Kitchen Harmony · 2026</span></footer>
+            <footer className="wrap">
+                <span>Рецепты по ингредиентам</span>
+                <button className="link" type="button" onClick={() => window.scrollTo(0, 0)}>
+                    Наверх <span aria-hidden="true">↑</span>
+                </button>
+            </footer>
         </div>
     );
 }
